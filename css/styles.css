@@ -1,0 +1,303 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* ================= VARIABLES ================= */
+:root {
+    --primary: #111827;
+    /* gris oscuro elegante */
+    --secondary: #6366f1;
+    /* violeta moderno */
+    --accent: #22c55e;
+    /* verde WhatsApp */
+    --light: #f9fafb;
+    --gray: #6b7280;
+    --radius: 12px;
+}
+
+/* ================= BASE ================= */
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--primary);
+    background-color: var(--light);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: var(--radius);
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ================= BOTONES ================= */
+.btn-primary {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= NAV ================= */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.6);
+    /* semi-transparente sobre el hero */
+    backdrop-filter: saturate(100%) blur(6px);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+}
+
+.nav-logo img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-whatsapp {
+    padding: 0.55rem 1rem;
+}
+
+/* ================= HERO ================= */
+.hero {
+    color: #fff;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    /* Imagen de celular al lado derecho + degradado para legibilidad */
+    background-image:
+        linear-gradient(90deg, rgba(17, 24, 39, 0.9) 0%, rgba(17, 24, 39, 0.75) 35%, rgba(17, 24, 39, 0.35) 60%, rgba(17, 24, 39, 0.0) 85%),
+        url('https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8VGVjaCUyMHN0b3JlfGVufDB8fDB8fHww');
+    background-position: right center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero .hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    color: #e5e7eb;
+    margin-bottom: 1.5rem;
+}
+
+.btn-light {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    background: #fff;
+    color: var(--primary);
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* ================= PRODUCTS ================= */
+.products {
+    padding: 5rem 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.122);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    /* altura fija para uniformidad */
+    object-fit: cover;
+    /* recorta manteniendo el enfoque visual */
+}
+
+/* Evitar recorte en sección Audífonos */
+#audifonos+.grid .card img {
+    height: 220px;
+    /* un poco más alto para horizontales */
+    object-fit: contain;
+    /* muestra la imagen completa sin recortar */
+    background-color: #fff;
+    /* relleno blanco alrededor si sobra espacio */
+}
+
+.card h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.card p {
+    color: var(--gray);
+}
+
+.card .btn-obtener {
+    margin-top: 0.75rem;
+}
+
+/* ================= BENEFITS ================= */
+.benefits {
+    background: #fff;
+    padding: 5rem 0;
+}
+
+.benefits-list {
+    list-style: none;
+    max-width: 500px;
+    margin: auto;
+}
+
+.benefits-list li {
+    font-size: 1.1rem;
+    padding: 0.75rem 0;
+    color: var(--gray);
+}
+
+/* ================= CTA ================= */
+.cta {
+    background: linear-gradient(100deg,
+            var(--secondary),
+            #220909);
+    color: #fff;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.cta h2 {
+    color: #fff;
+}
+
+.cta p {
+    margin: 1rem 0 2rem;
+    color: #e0e7ff;
+}
+
+/* ================= CONTACT ================= */
+.contact {
+    padding: 4rem 0;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.contact a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* Alineación icono + texto */
+.contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-item svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: var(--primary);
+    color: #9ca3af;
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+}
+
+.footer strong {
+    color: #fff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (min-width: 768px) {
+    .contact-links {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
